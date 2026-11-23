@@ -35,6 +35,7 @@
 #include "drivers/barometer/barometer_bmp085.h"
 #include "drivers/barometer/barometer_bmp280.h"
 #include "drivers/barometer/barometer_bmp388.h"
+#include "drivers/barometer/barometer_bmp5xx.h"
 #include "drivers/barometer/barometer_lps25h.h"
 #include "drivers/barometer/barometer_fake.h"
 #include "drivers/barometer/barometer_ms56xx.h"
@@ -143,6 +144,18 @@ bool baroDetect(baroDev_t *dev, baroSensor_e baroHardwareToUse)
             break;
         }
         FALLTHROUGH;
+
+#if defined(USE_BARO_BMP5XX)
+    case BARO_BMP5XX:
+        if (bmp5xxDetect(dev)) {
+            baroHardware = BARO_BMP5XX;
+            break;
+        }
+        if (baroHardwareToUse != BARO_AUTODETECT) {
+            break;
+        }
+        FALLTHROUGH;
+#endif
 
     case BARO_SPL06:
 #if defined(USE_BARO_SPL06) || defined(USE_BARO_SPI_SPL06)
