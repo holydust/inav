@@ -145,17 +145,18 @@ bool baroDetect(baroDev_t *dev, baroSensor_e baroHardwareToUse)
         }
         FALLTHROUGH;
 
-#if defined(USE_BARO_BMP5XX)
     case BARO_BMP5XX:
+#if defined(USE_BARO_BMP5XX)
         if (bmp5xxDetect(dev)) {
             baroHardware = BARO_BMP5XX;
             break;
         }
+#endif
+        /* If we are asked for a specific sensor - break out, otherwise - fall through and continue */
         if (baroHardwareToUse != BARO_AUTODETECT) {
             break;
         }
         FALLTHROUGH;
-#endif
 
     case BARO_SPL06:
 #if defined(USE_BARO_SPL06) || defined(USE_BARO_SPI_SPL06)
